@@ -59,7 +59,7 @@
 			- double * value
 			+ String getSymbol()
 			+ double getValue()
-			+ void setValue(String symbol)
+			+ void setValue(double value)
 		}
 		abstract class AbstractOperator {
 		Description: For this assignment, an operator may be
@@ -93,12 +93,7 @@
 			A tokenizer breaks down an expression into
 				its individual tokens
 				==
-				+void setExpression(String expression)
-				+ string getExpression()
-				+ List<Token> getTokens()
-				+ {static} List<Token> getTokens(String expression)
-				- String expression
-				- List<Token> tokens
+				+Queue<Token> getTokenQueue(String expression)
 		}
 		enum TokenType {
 			OPERAND
@@ -112,6 +107,15 @@
 				- Stack<Token> intermediateOperatorTokens
 				- Queue<Token> infixExpressionTokens
 				+ Queue<Token> getInfixExpression(Queue<Token> tokens)
+		}
+		class Hashtable<TKey, TValue> {
+			The hashtable is a container class mapping a key to a value
+		}
+		class Symboltable<String, Operand> {
+			The symboltable is a mapping between a string symbol and an operand
+				==
+				+Operand getOperand(String key)
+				+ void updateValue(String key, double value)
 		}
 
 		List "1" *-up - "many" LinkedListNode: Composition
@@ -130,9 +134,14 @@
 		Tokenizer "1" *-down - "many" Token : Composition
 
 		AbstractOperator < | -down - UnaryOperator : Inheritance
-		AbstractOperator < | -down - BinaryOperator : Inheritance
+			AbstractOperator < | -down - BinaryOperator : Inheritance
 
-		ExpressionEvaluator "1" *-up - "1" InfixParser : Composition
-		ExpressionEvaluator "1" *-down - "1" Tokenizer : Composition
+			ExpressionEvaluator "1" *-up - "1" InfixParser : Composition
+			ExpressionEvaluator "1" *-down - "1" Tokenizer : Composition
+			ExpressionEvaluator "1" *-down - "1" Symboltable : Composition
+
+			Symboltable "1" *-down - "many" Operand : Composition
+
+			Hashtable "1" *-down - "1" Symboltable : Inheritance
 
 	@enduml
